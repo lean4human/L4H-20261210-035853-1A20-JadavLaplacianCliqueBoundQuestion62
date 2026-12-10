@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Lean target asserts that the following joint event has probability tending to $1$ for every fixed $p\\in(0,1)$.",
+      "id": "fixed-interior-density",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℝ) (hp : 0 < p) (hq : p < 1),\n    Tendsto (fun n : ℕ =>\n      SimpleGraph.binomialRandom (Fin n) (⟨p, ⟨hp.le, hq.le⟩⟩ : I)\n        (jadavSection6Question2Event n)) atTop (𝓝 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, the binomial random graph $G(n,p)$ is the finite simple undirected graph on $[n]=\\{1,\\ldots,n\\}$ with each unordered pair of distinct vertices included independently as an edge with probability $p$.",
+      "id": "binomial-graph-law",
+      "lean_fragment": "    Tendsto (fun n : ℕ =>\n      SimpleGraph.binomialRandom (Fin n) (⟨p, ⟨hp.le, hq.le⟩⟩ : I)\n        (jadavSection6Question2Event n)) atTop (𝓝 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $m=|E(G)|$, $\\bar d=2m/n$, and let $\\omega(G)$ be the maximum number of vertices in a clique. Let $\\lambda_1\\ge\\cdots\\ge\\lambda_n$ be the eigenvalues of the adjacency matrix $A$, and let $\\mu_1\\ge\\cdots\\ge\\mu_n=0$ be the eigenvalues of the combinatorial Laplacian $L=D-A$, where $D$ is the diagonal degree matrix. Both spectra are counted with multiplicity.",
+      "id": "spectra-and-graph-data",
+      "lean_fragment": "      let adjEig (i : Fin (m + 1)) :=\n        (G.isHermitian_adjMatrix ℝ).eigenvalues₀ ((finCongr (Fintype.card_fin (m + 1))).symm i)\n      let lapEig (i : Fin (m + 1)) :=\n        (G.isHermitian_lapMatrix ℝ).eigenvalues₀ ((finCongr (Fintype.card_fin (m + 1))).symm i)\n      let d : ℝ := 2 * (G.edgeFinset.card : ℝ) / N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ns^+(G)=\\sum_{\\lambda_i>0}\\lambda_i^2,\\qquad\ns_L^+(G)=\\sum_{\\mu_i<\\bar d}(\\bar d-\\mu_i)^2.\n$$",
+      "id": "positive-square-energies",
+      "lean_fragment": "      let sA : ℝ := ∑ i ∈ Finset.univ.filter (fun i => 0 < adjEig i), (adjEig i) ^ 2\n      let sL : ℝ := ∑ i ∈ Finset.univ.filter (fun i => lapEig i < d), (d - lapEig i) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominators are\n\n$$\nd_W(G)=n-\\lambda_1,\\qquad d_A(G)=n-\\sqrt{s^+(G)},\\qquad\nd_L(G)=n-\\sqrt{s_L^+(G)}.\n$$\n\nThe corresponding quotients are\n\n$$\nB_W(G)=\\frac{n}{d_W(G)},\\qquad B_A(G)=\\frac{n}{d_A(G)},\\qquad\nB_L(G)=\\frac{n}{d_L(G)}.\n$$",
+      "id": "defined-quotients",
+      "lean_fragment": "      let dW := N - adjEig 0\n      let dA := N - Real.sqrt sA\n      let dL := N - Real.sqrt sL\n      0 < dW ∧ 0 < dA ∧ 0 < dL ∧\n        N / dW < N / dL ∧ N / dA < N / dL ∧ N / dL ≤ (G.cliqueNum : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $d_L(G)>0$, the inequality $B_L(G)\\le\\omega(G)$ is equivalent to equation (3), $\\sqrt{s_L^+(G)}\\le n(1-1/\\omega(G))$.",
+      "id": "clique-lower-bound",
+      "lean_fragment": "      0 < dW ∧ 0 < dA ∧ 0 < dL ∧\n        N / dW < N / dL ∧ N / dA < N / dL ∧ N / dL ≤ (G.cliqueNum : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd_W(G)>0,\\qquad d_A(G)>0,\\qquad d_L(G)>0,\\qquad\nB_L(G)\\le \\omega(G),\\qquad B_L(G)>B_W(G),\\qquad B_L(G)>B_A(G).\n$$",
+      "id": "strict-comparison",
+      "lean_fragment": "      0 < dW ∧ 0 < dA ∧ 0 < dL ∧\n        N / dW < N / dL ∧ N / dA < N / dL ∧ N / dL ≤ (G.cliqueNum : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean event is empty at $n=0$.",
+      "id": "zero-order-extension",
+      "lean_fragment": "noncomputable def jadavSection6Question2Event : (n : ℕ) → Set (SimpleGraph (Fin n))\n  | 0 => ∅\n  | m + 1 => {G |\n      let N : ℝ := (m + 1 : ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69f3c5cabb6676cb12dbb82227eabb72751021b1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the edge probability before the limit and states one event covering the common domain, validity and both improvements. The fixed TrureTuring theorem supplies a stronger event at every interior density.",
+      "credit": "Jadav, Mallik, Pant and Singh ask Question 2 and prove its half-density case. Wilf proved equation (1). Elphick and Wocjan proposed equation (2). The fixed TrureTuring declaration is credited for the all-density solution.",
+      "motivation": "At a fixed edge density, the question tests whether Laplacian spectral data gives a valid clique lower bound that improves both adjacency-based quotients with probability tending to one.",
+      "statement": "Fix any real $p\\in(0,1)$ before letting $n\\to\\infty$. For $G\\sim G(n,p)$, is the Laplacian quotient $B_L(G)$ asymptotically almost surely defined and a valid lower bound for the clique number $\\omega(G)$? For which fixed $p$ is it asymptotically almost surely strictly larger than both the Wilf quotient $B_W(G)$ and the Elphick–Wocjan quotient $B_A(G)$?\n\nThe Lean target asserts that the following joint event has probability tending to $1$ for every fixed $p\\in(0,1)$.\n\n$$\nd_W(G)>0,\\qquad d_A(G)>0,\\qquad d_L(G)>0,\\qquad\nB_L(G)\\le \\omega(G),\\qquad B_L(G)>B_W(G),\\qquad B_L(G)>B_A(G).\n$$",
+      "title": "Jadav–Mallik–Pant–Singh Section 6, Question 2, on Laplacian clique bounds in G(n,p)"
+    },
+    "zh": {
+      "contribution": "形式化先固定开区间内的实数边概率，再取图阶数的极限。联合事件同时要求三个分母为正、拉普拉斯商是有效下界且严格大于两个邻接商。固定的 TrureTuring 声明给出了更强事件。",
+      "credit": "Jadav、Mallik、Pant 和 Singh 提出第 6 节第 2 题并证明半密度情形。Wilf 证明式 (1)，Elphick 和 Wocjan 提出式 (2)。所有固定内点密度的完整形式化解答归于所引的 TrureTuring 声明。",
+      "motivation": "这道题询问，在固定边概率的二项随机图中，拉普拉斯谱给出的团数下界能否以趋于一的概率有效，并且同时严格改进两种基于邻接谱的商式。",
+      "statement": "任取并固定实数 $p\\in(0,1)$，再令 $n\\to\\infty$。设 $G\\sim G(n,p)$。拉普拉斯商式 $B_L(G)$ 是否渐近几乎必然有定义，且给出团数 $\\omega(G)$ 的有效下界？对于哪些固定的 $p$，它渐近几乎必然严格大于 Wilf 商式 $B_W(G)$ 与 Elphick–Wocjan 商式 $B_A(G)$？\n\nLean 目标断言，对每个固定的 $p\\in(0,1)$，下列条件同时成立的概率都趋于 $1$。\n\n$$\nd_W(G)>0,\\qquad d_A(G)>0,\\qquad d_L(G)>0,\\qquad\nB_L(G)\\le \\omega(G),\\qquad B_L(G)>B_W(G),\\qquad B_L(G)>B_A(G).\n$$",
+      "title": "Jadav、Mallik、Pant 和 Singh 第 6 节第 2 题：G(n,p) 的拉普拉斯团数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-035853-1A20-JadavLaplacianCliqueBoundQuestion62",
+  "review_scope": {
+    "boundary_cases": "The event is empty at order zero. At positive order the clique number is at least one. The source defines the Laplacian quotient only when its denominator is positive. The fixed-density domain excludes p equal to zero or one.",
+    "correspondence": {
+      "conclusion": "The joint event contains three positive denominators, the Laplacian quotient at most the clique number, and two strict inequalities with the Laplacian quotient larger than each adjacency quotient. Its probability tends to one for every fixed interior p.",
+      "correspondence": "The Fin n labels differ from the paper labels only by relabeling. The Hermitian spectra, edge cardinality, filtered sums and cliqueNum implement equations (1)–(3). At positive order the Laplacian inequality is equivalent to equation (3) on its positive-denominator domain.",
+      "definitions": "Use the ordinary adjacency matrix and combinatorial Laplacian D minus A, with descending real spectra counted with multiplicity. The two energies are sums of squares above zero and of deviations below the mean degree, respectively.",
+      "hypotheses": "Choose any real p strictly between zero and one before the natural vertex count varies. For each order the graph is drawn by independent Bernoulli trials on distinct unordered vertex pairs.",
+      "reviewer": "site-review-DY3KYXxAPJuVs1qB8Z9-QylwtdE6m8hqB5xueRlNpWI",
+      "scope": "This is the affirmative proposition covering both sentences of Question 2 over the entire fixed interior range. The paper settles the half-density case. The pinned TrureTuring statement proves a stronger joint event over the full range.",
+      "source_statement": "On page 19, Question 2 asks whether the Laplacian quotient in the binomial random graph is asymptotically almost surely defined and a clique lower bound at fixed interior density, and for which such densities it strictly improves both earlier quotients."
+    },
+    "dependencies": "The target depends on Mathlib for finite simple graphs, clique numbers, real Hermitian spectra, the combinatorial Laplacian, and the binomial random graph law. The registered TrureTuring result is a dependency of the submitted proof only.",
+    "domains": "Graphs are finite, simple and undirected on Fin n. Edge probabilities lie in the open real unit interval, quotients and eigenvalues are real, and the binomial measure and its limit are in the extended nonnegative reals.",
+    "nonvacuity": "The parameter interval contains one half and the graph space is nonempty at each order. Theorem 4.6 already provides a high-probability instance at half density. The earlier two denominators are positive at positive order by the adjacency row-sum and square-trace bounds.",
+    "preparer": "site-publication-69f3c5cabb6676cb12dbb82227eabb72751021b1",
+    "reviewer": "site-review-DY3KYXxAPJuVs1qB8Z9-QylwtdE6m8hqB5xueRlNpWI",
+    "source_sha256": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336",
+    "target_digest": "ec232fc0f2c13d13c2aa7238f49e438fd5324f51cb17eb2fc901b99a8b4773cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hareshkumar Jadav",
+      "Sudipta Mallik",
+      "Priyanshu Pant",
+      "Ranveer Singh"
+    ],
+    "locator": "arXiv:2612.08737v1, Section 6, Open problems, item 2, p. 19, beginning “For a fixed p ∈ (0, 1)”.",
+    "path": "README.md",
+    "prior_credit": "Wilf proved the adjacency spectral bound in equation (1). Elphick and Wocjan proposed the positive adjacency square-energy bound in equation (2). Jadav, Mallik, Pant and Singh introduced equation (3) and proved the comparison at p = 1/2 in Theorem 4.6. Their Section 5 gives deterministic counterexamples to equation (3), including connected bipartite graphs and balanced complete multipartite graphs with isolated vertices. The pinned TrureTuring theorem Jadav42427.section6_question2 proves that all three denominators are positive and the entire strict chain holds with probability tending to one at every fixed 0 < p < 1.",
+    "revision": "69f3c5cabb6676cb12dbb82227eabb72751021b1",
+    "sha256": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336"
+  },
+  "source_digest": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336",
+  "sources": {
+    "README.md": {
+      "sha256": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs\n\nopen Filter\nopen scoped BigOperators Classical Topology unitInterval\n\n/-- The three quotients are defined and the Laplacian quotient is a stronger lower bound. -/\nnoncomputable def jadavSection6Question2Event : (n : ℕ) → Set (SimpleGraph (Fin n))\n  | 0 => ∅\n  | m + 1 => {G |\n      let N : ℝ := (m + 1 : ℕ)\n      let adjEig (i : Fin (m + 1)) :=\n        (G.isHermitian_adjMatrix ℝ).eigenvalues₀ ((finCongr (Fintype.card_fin (m + 1))).symm i)\n      let lapEig (i : Fin (m + 1)) :=\n        (G.isHermitian_lapMatrix ℝ).eigenvalues₀ ((finCongr (Fintype.card_fin (m + 1))).symm i)\n      let d : ℝ := 2 * (G.edgeFinset.card : ℝ) / N\n      let sA : ℝ := ∑ i ∈ Finset.univ.filter (fun i => 0 < adjEig i), (adjEig i) ^ 2\n      let sL : ℝ := ∑ i ∈ Finset.univ.filter (fun i => lapEig i < d), (d - lapEig i) ^ 2\n      let dW := N - adjEig 0\n      let dA := N - Real.sqrt sA\n      let dL := N - Real.sqrt sL\n      0 < dW ∧ 0 < dA ∧ 0 < dL ∧\n        N / dW < N / dL ∧ N / dA < N / dL ∧ N / dL ≤ (G.cliqueNum : ℝ)}\n\n/-- Jadav–Mallik–Pant–Singh, Section 6, Question 2, for every fixed interior probability. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℝ) (hp : 0 < p) (hq : p < 1),\n    Tendsto (fun n : ℕ =>\n      SimpleGraph.binomialRandom (Fin n) (⟨p, ⟨hp.le, hq.le⟩⟩ : I)\n        (jadavSection6Question2Event n)) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "ec232fc0f2c13d13c2aa7238f49e438fd5324f51cb17eb2fc901b99a8b4773cb"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoints are excluded. The limit is along the natural numbers and is independent of the single zero-order value.",
+      "clause": "fixed-interior-density",
+      "conclusion": "For each such fixed p the probability of the conjunction tends to one as n tends to infinity.",
+      "definitions": "The binomial measure of the event is a nonnegative extended real, and atTop with the neighborhood of one expresses the stated a.a.s. limit.",
+      "dependencies": "The target uses SimpleGraph.binomialRandom, Filter.atTop and the neighborhood filter in the measure codomain.",
+      "hypotheses": "The two strict assumptions on p enter the proposition directly. Their weak versions are used only to package p in the Mathlib unit interval.",
+      "nonvacuity": "One half is an admissible parameter with the source theorem as a nontrivial instance of the limit.",
+      "quantifiers": "The universal binder chooses a real p with explicit strict inequalities before the function of the natural vertex count is formed.",
+      "scope_and_credit": "Question 2 is due to Jadav, Mallik, Pant and Singh in the specified version. The original paper proves the comparison at p equal to one half.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one there are no candidate edges. At order zero the event is declared empty and the law itself still has a graph space.",
+      "clause": "binomial-graph-law",
+      "conclusion": "The probability in the limit is the measure of exactly the subset of graphs satisfying the frozen joint event.",
+      "definitions": "The binomial law samples one edge per unordered pair of distinct vertices. The paper labels the vertices from one, while Lean labels them from zero.",
+      "dependencies": "Mathlib supplies SimpleGraph and its binomial random-graph law on finite vertex types.",
+      "hypotheses": "The law has independent Bernoulli edges and does not condition on connectedness, the edge count, or an additional graph property.",
+      "nonvacuity": "Each graph on a given finite labeled vertex set has positive probability for every fixed interior p, so the domain has full support.",
+      "quantifiers": "At each natural order the law is on all simple graphs on Fin n, with the same edge probability p across the sequence of orders.",
+      "scope_and_credit": "Section 4 introduces the binomial model at half density, and Question 2 explicitly moves to G(n,p) for fixed interior p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest Laplacian eigenvalue is zero because the constant vector is in the kernel and the matrix is positive semidefinite. Repeated zero eigenvalues stay in the indexing.",
+      "clause": "spectra-and-graph-data",
+      "conclusion": "The means and eigenvalues used later are the graph quantities of Section 1, with the first descending adjacency entry equal to the maximal eigenvalue.",
+      "definitions": "The indexed adjacency and combinatorial Laplacian Hermitian eigenspectra encode the descending spectra of A and D minus A. The edge finset gives the edge count and cliqueNum gives the maximum clique size.",
+      "dependencies": "The Lean expressions use SimpleGraph edge cardinality, real Hermitian adjacency and Laplacian matrices, and the cardinality equivalence for Fin n.",
+      "hypotheses": "The graph is finite, simple and undirected on a nonempty labeled vertex set in this branch. The degree matrix is the diagonal matrix of vertex degrees.",
+      "nonvacuity": "Every positive-order simple graph, including the edgeless graph, has both real spectra and a well-defined mean degree.",
+      "quantifiers": "For each positive graph order the two real spectra run over all eigenvalue positions, and the average degree uses the edge count of that graph.",
+      "scope_and_credit": "The graphs and spectral conventions are those of Sections 1 and 2.1. The different finite labels do not affect the spectra or clique cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eigenvalue at the threshold has zero contribution. Zero Laplacian eigenvalues are included whenever the mean degree is positive.",
+      "clause": "positive-square-energies",
+      "conclusion": "The two filtered sums give exactly the positive adjacency square energy and the positive square energy of the shifted Laplacian.",
+      "definitions": "The adjacency sum uses the square of each strictly positive eigenvalue. The Laplacian sum uses the square of the mean-degree deviation at strictly smaller eigenvalues.",
+      "dependencies": "Both sums use Finset.univ.filter on the Hermitian spectrum indexes. Squaring the real deviations makes the sums nonnegative.",
+      "hypotheses": "The spectra are real and counted with multiplicity. The Laplacian threshold is the actual average degree of the graph.",
+      "nonvacuity": "The expressions exist for every positive-order graph. For an edgeless graph both sums vanish and their square roots are defined.",
+      "quantifiers": "The finite sums range over every indexed eigenvalue occurrence of the same graph with the indicated strict predicate.",
+      "scope_and_credit": "The adjacency quantity is used in the Elphick–Wocjan proposal. The shifted-Laplacian quantity is the one introduced by Jadav and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-order branch bypasses the fractions. A vanishing or negative Laplacian denominator puts a positive-order graph outside the event.",
+      "clause": "defined-quotients",
+      "conclusion": "The three fractions share the same vertex-count numerator. Each fraction is taken with its corresponding denominator in the comparisons.",
+      "definitions": "The denominator subtractions are n minus the largest adjacency eigenvalue, n minus the square root of the adjacency sum, and n minus the square root of the shifted-Laplacian sum.",
+      "dependencies": "This clause uses finite vertex cardinality, the leading sorted adjacency eigenvalue, and Real.sqrt of the two filtered square sums.",
+      "hypotheses": "The event enforces strict positivity for each denominator. This enforces the Laplacian quotient domain prior to using Lean real division.",
+      "nonvacuity": "For positive order, the largest adjacency eigenvalue is at most n minus one and the positive square sum is at most n times n minus one. The earlier denominators are therefore strictly positive.",
+      "quantifiers": "The three denominators and quotients are evaluated on the same positive-order graph in the binomial event.",
+      "scope_and_credit": "Equations (1) and (2) name the Wilf and Elphick–Wocjan quotients, respectively. Section 2.1 defines the Laplacian quotient on its positive-denominator domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality satisfies the source lower-bound statement. The empty-order case is excluded before the comparison or division by the clique number.",
+      "clause": "clique-lower-bound",
+      "conclusion": "The asserted comparison is B_L at most the clique number. Clearing the positive denominators gives the square-root inequality of equation (3).",
+      "definitions": "The Laplacian quotient is the vertex count divided by its positive denominator. The clique number is the natural cardinality cast to a real.",
+      "dependencies": "The term G.cliqueNum supplies the maximum clique size. The inequality uses real order after the natural-to-real cast.",
+      "hypotheses": "At positive order a singleton is a clique, so the clique number and the Laplacian denominator are both positive when clearing denominators.",
+      "nonvacuity": "The edgeless graph of positive order realizes equality in this clause. Theorem 4.6 establishes the random lower bound at half density.",
+      "quantifiers": "For each fixed interior p, validity is a condition on the sampled graph and participates in the same probability limit as definedness.",
+      "scope_and_credit": "This is the first sentence of Question 2. The deterministic exceptions in Section 5 do not refute a probability limit at fixed interior density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with either earlier quotient fails the strict comparison. Equality with the clique number remains admissible in the lower-bound clause.",
+      "clause": "strict-comparison",
+      "conclusion": "The Lean inequalities N divided by dW and N divided by dA each strictly below N divided by dL are the displayed strict improvements.",
+      "definitions": "The compared quantities are the Laplacian quotient and the two adjacency quotients with the same positive numerator and their own denominators.",
+      "dependencies": "The formal comparison uses real division and strict order with the graph-specific spectral denominators. The proof wrapper can weaken the upstream strict chain by transitivity.",
+      "hypotheses": "The three positive denominators keep every quotient in its intended domain. No relation between the two earlier quotients is assumed.",
+      "nonvacuity": "At half density the original theorem proves a strict chain involving these quotients. The open interval includes half density and all other fixed interior densities.",
+      "quantifiers": "For every fixed interior p both comparisons are required on the same sampled graph in the joint event.",
+      "scope_and_credit": "This is the second sentence of Question 2. The fixed TrureTuring theorem proves the stronger strict chain at all these densities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No first eigenvalue, mean-degree quotient or quotient-domain assertion is taken for an empty vertex set.",
+      "clause": "zero-order-extension",
+      "conclusion": "The event probability at order zero is zero. This value does not affect the limit of the event probabilities.",
+      "definitions": "The event on graphs on Fin zero is the empty set, while the next branch defines the positive-order expressions.",
+      "dependencies": "The dependent family of finite graph types and the atTop filter on natural numbers implement the extension and its scope.",
+      "hypotheses": "The expressions using the vertex count as a denominator and the first adjacency eigenvalue occur only in the successor branch.",
+      "nonvacuity": "Every positive-order graph enters the ordinary definition. The zero-order convention changes only one probability in the sequence.",
+      "quantifiers": "The limit quantifies over natural vertex counts tending to infinity, with one explicit base case at zero.",
+      "scope_and_credit": "The empty event is a Lean modeling convention recorded explicitly in the frozen README. The paper asks for the limit as the order grows.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35fb00f87a3269ee9c83ae7ecb136d3c3f98fd1c19a0b0b2cf371145434e0914",
+  "repository": "lean4human/L4H-20261210-035853-1A20-JadavLaplacianCliqueBoundQuestion62",
+  "reviewer_operation": "site-review-DY3KYXxAPJuVs1qB8Z9-QylwtdE6m8hqB5xueRlNpWI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two sentences of Section 6 Question 2 on page 19 are both represented. The first is the positive-denominator and valid clique lower-bound event. The second is strict improvement over each of the Wilf and Elphick–Wocjan quotients for each fixed p in the open unit interval. For a fixed p, finite intersections of events whose probabilities tend to one also have probability tending to one, so the joint event faithfully packages the claims without requiring independence between them. Equations (1)–(3), the definitions and multiplicity convention in Sections 1 and 2.1, and the probability convention at the start of Section 4 cover all the notation. The order-zero extension has no effect at infinity. Theorem 4.6 settles the half-density case. Section 5 and Section 6 items 1 and 3 concern distinct deterministic issues.",
+  "source_digest": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336",
+  "target_id": "proposition"
+}
