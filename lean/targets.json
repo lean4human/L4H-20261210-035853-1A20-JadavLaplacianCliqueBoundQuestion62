@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-035853-1A20-JadavLaplacianCliqueBoundQuestion62",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix any real $p\\in(0,1)$ before letting $n\\to\\infty$. For $G\\sim G(n,p)$, is the Laplacian quotient $B_L(G)$ asymptotically almost surely defined and a valid lower bound for the clique number $\\omega(G)$? For which fixed $p$ is it asymptotically almost surely strictly larger than both the Wilf quotient $B_W(G)$ and the Elphick–Wocjan quotient $B_A(G)$?\n\nThe Lean target asserts that the following joint event has probability tending to $1$ for every fixed $p\\in(0,1)$.\n\n$$\nd_W(G)>0,\\qquad d_A(G)>0,\\qquad d_L(G)>0,\\qquad\nB_L(G)\\le \\omega(G),\\qquad B_L(G)>B_W(G),\\qquad B_L(G)>B_A(G).\n$$",
+          "title": "Jadav–Mallik–Pant–Singh Section 6, Question 2, on Laplacian clique bounds in G(n,p)",
+          "value": "The answer identifies exactly which fixed interior edge probabilities yield a valid Laplacian clique bound that improves both adjacency-based bounds with probability tending to one."
+        },
+        "zh": {
+          "statement": "任取并固定实数 $p\\in(0,1)$，再令 $n\\to\\infty$。设 $G\\sim G(n,p)$。拉普拉斯商式 $B_L(G)$ 是否渐近几乎必然有定义，且给出团数 $\\omega(G)$ 的有效下界？对于哪些固定的 $p$，它渐近几乎必然严格大于 Wilf 商式 $B_W(G)$ 与 Elphick–Wocjan 商式 $B_A(G)$？\n\nLean 目标断言，对每个固定的 $p\\in(0,1)$，下列条件同时成立的概率都趋于 $1$。\n\n$$\nd_W(G)>0,\\qquad d_A(G)>0,\\qquad d_L(G)>0,\\qquad\nB_L(G)\\le \\omega(G),\\qquad B_L(G)>B_W(G),\\qquad B_L(G)>B_A(G).\n$$",
+          "title": "Jadav、Mallik、Pant 和 Singh 第 6 节第 2 题：G(n,p) 的拉普拉斯团数下界",
+          "value": "这道题确定了开区间内哪些固定的边概率使拉普拉斯团数下界以趋于 1 的概率有效，并同时改进两种基于邻接谱的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hareshkumar Jadav",
+          "Sudipta Mallik",
+          "Priyanshu Pant",
+          "Ranveer Singh"
+        ],
+        "locator": "arXiv:2612.08737v1, Section 6, Open problems, item 2, p. 19, beginning “For a fixed p ∈ (0, 1)”.",
+        "path": "README.md",
+        "prior_credit": "Wilf proved the adjacency spectral bound in equation (1). Elphick and Wocjan proposed the positive adjacency square-energy bound in equation (2). Jadav, Mallik, Pant and Singh introduced equation (3) and proved the comparison at p = 1/2 in Theorem 4.6. Their Section 5 gives deterministic counterexamples to equation (3), including connected bipartite graphs and balanced complete multipartite graphs with isolated vertices. The pinned TrureTuring theorem Jadav42427.section6_question2 proves that all three denominators are positive and the entire strict chain holds with probability tending to one at every fixed 0 < p < 1.",
+        "revision": "69f3c5cabb6676cb12dbb82227eabb72751021b1",
+        "sha256": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336"
+      },
+      "state": "preparing",
+      "target_digest": "ec232fc0f2c13d13c2aa7238f49e438fd5324f51cb17eb2fc901b99a8b4773cb"
+    }
+  }
 }
