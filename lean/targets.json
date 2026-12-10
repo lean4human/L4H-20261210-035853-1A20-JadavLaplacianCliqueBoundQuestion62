@@ -24,6 +24,30 @@
           "value": "这道题确定了开区间内哪些固定的边概率使拉普拉斯团数下界以趋于 1 的概率有效，并同时改进两种基于邻接谱的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The event is empty at order zero. At positive order the clique number is at least one. The source defines the Laplacian quotient only when its denominator is positive. The fixed-density domain excludes p equal to zero or one.",
+        "correspondence": {
+          "conclusion": "The joint event contains three positive denominators, the Laplacian quotient at most the clique number, and two strict inequalities with the Laplacian quotient larger than each adjacency quotient. Its probability tends to one for every fixed interior p.",
+          "correspondence": "The Fin n labels differ from the paper labels only by relabeling. The Hermitian spectra, edge cardinality, filtered sums and cliqueNum implement equations (1)–(3). At positive order the Laplacian inequality is equivalent to equation (3) on its positive-denominator domain.",
+          "definitions": "Use the ordinary adjacency matrix and combinatorial Laplacian D minus A, with descending real spectra counted with multiplicity. The two energies are sums of squares above zero and of deviations below the mean degree, respectively.",
+          "hypotheses": "Choose any real p strictly between zero and one before the natural vertex count varies. For each order the graph is drawn by independent Bernoulli trials on distinct unordered vertex pairs.",
+          "reviewer": "site-review-DY3KYXxAPJuVs1qB8Z9-QylwtdE6m8hqB5xueRlNpWI",
+          "scope": "This is the affirmative proposition covering both sentences of Question 2 over the entire fixed interior range. The paper settles the half-density case. The pinned TrureTuring statement proves a stronger joint event over the full range.",
+          "source_statement": "On page 19, Question 2 asks whether the Laplacian quotient in the binomial random graph is asymptotically almost surely defined and a clique lower bound at fixed interior density, and for which such densities it strictly improves both earlier quotients."
+        },
+        "dependencies": "The target depends on Mathlib for finite simple graphs, clique numbers, real Hermitian spectra, the combinatorial Laplacian, and the binomial random graph law. The registered TrureTuring result is a dependency of the submitted proof only.",
+        "domains": "Graphs are finite, simple and undirected on Fin n. Edge probabilities lie in the open real unit interval, quotients and eigenvalues are real, and the binomial measure and its limit are in the extended nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "9cdefc1c0cba6c3f7a3e5f881d0756b750b00e8c7486ad6b8d8b7453c251e563",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35fb00f87a3269ee9c83ae7ecb136d3c3f98fd1c19a0b0b2cf371145434e0914"
+        },
+        "nonvacuity": "The parameter interval contains one half and the graph space is nonempty at each order. Theorem 4.6 already provides a high-probability instance at half density. The earlier two denominators are positive at positive order by the adjacency row-sum and square-trace bounds.",
+        "preparer": "site-publication-69f3c5cabb6676cb12dbb82227eabb72751021b1",
+        "reviewer": "site-review-DY3KYXxAPJuVs1qB8Z9-QylwtdE6m8hqB5xueRlNpWI",
+        "source_sha256": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336",
+        "target_digest": "ec232fc0f2c13d13c2aa7238f49e438fd5324f51cb17eb2fc901b99a8b4773cb"
+      },
       "source": {
         "authors": [
           "Hareshkumar Jadav",
@@ -37,7 +61,7 @@
         "revision": "69f3c5cabb6676cb12dbb82227eabb72751021b1",
         "sha256": "a0e8a7818893ed448d079393ef43e7b3e011d2f5bc4aff508f06b13ad20bd336"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec232fc0f2c13d13c2aa7238f49e438fd5324f51cb17eb2fc901b99a8b4773cb"
     }
   }
